@@ -6,6 +6,7 @@ from std_srvs.srv import SetBool
 from gpiozero import DigitalOutputDevice, Device
 from gpiozero.pins.mock import MockFactory
 
+
 class GpioControllerNode(Node):
     def __init__(self):
         super().__init__('gpio_controller')
@@ -42,10 +43,9 @@ class GpioControllerNode(Node):
             f'Node GPIO inciado no pino {pin_number} | Estado inicial: {self.output_device.value}'
         )
 
-        # Função para alterar estado do GPIO
-        # Entrada: Request e Response da interface SetBool padrão do ROS2
-        # Saída: Response gerada após a alteração do estado
-
+    # Função para alterar estado do GPIO
+    # Entrada: Request e Response da interface SetBool padrão do ROS2
+    # Saída: Response gerada após a alteração do estado
     def set_gpio_callback(self, request: SetBool.Request, response: SetBool.Response):
         if request.data:
             self.output_device.on()
